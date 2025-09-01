@@ -10,6 +10,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.widget.Spinner
+//package creado importado
+import com.example.proyectobase.funciones.OpMatematicas
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,8 +34,8 @@ class MainActivity : AppCompatActivity() {
         val txMensaje:TextView = findViewById(R.id.tx_mensaje)
 
         // variables para comparar password
-        var usuarioBase = "ch.munozs@profesor.duoc.cl"
-        var passwBase = "admin123"
+        var usuarioBase = "duoc"
+        var passwBase = "123"
 
         btnLogin.setOnClickListener {
 

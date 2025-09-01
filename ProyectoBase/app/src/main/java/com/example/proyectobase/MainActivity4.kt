@@ -1,13 +1,16 @@
 package com.example.proyectobase
 
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.proyectobase.funciones.OpMatematicas
 
 class MainActivity4 : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,10 +21,24 @@ class MainActivity4 : AppCompatActivity() {
         val numeroUno: EditText = findViewById(R.id.ed_opUno)
         val numeroDos: EditText = findViewById(R.id.ed_opDos)
         val txResultado: TextView = findViewById(R.id.tx_resultado_act4)
+        val sp0peracionesmat: Spinner = findViewById(R.id.sp_operaciones)
         val btnCalcular: Button = findViewById(R.id.btn_calcular)
 
 
+        val opcionesSpinner = arrayOf("sumar" , "restar", "multiplicar", "restar", "dividir")
 
+        val adaptador = ArrayAdapter( this, android.R.layout.simple_list_item_1
+        , opcionesSpinner)
+
+        sp0peracionesmat.adapter = adaptador
+
+        btnCalcular.setOnClickListener{
+            val numeroUnoConv:Int = numeroUno.text.toString().toIntOrNull() ?: 0
+            val numeroDosConv:Int = numeroUno.text.toString().toIntOrNull() ?: 0
+            val resultado = OpMatematicas.sumar(numeroUnoConv, numeroDosConv)
+
+            txResultado.text = resultado.toString()
+        }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
